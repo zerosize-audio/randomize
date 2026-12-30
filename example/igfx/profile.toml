@@ -1,0 +1,126 @@
+# What the parameter list doesn't say about this synth. Patterns are regular expressions that have
+# to match a whole parameter id; values are in the synth's own units.
+
+[paths] # from the repository's root
+harness = "target/release/examples/igfx_harness"
+model = "assets/igfx.igfx"
+seeds = "igfx/presets.json"
+
+# Transposition moves in whole octaves in these categories, in training and in the plugin.
+[tuning.octaves."osc1.semitones"]
+center = 0
+for = ["synth", "bass", "pad", "lead", "keys", "sequence", "ambient"]
+
+[tuning.octaves."osc2.semitones"]
+center = 0
+for = ["synth", "bass", "pad", "lead", "keys"]
+
+# What bends the pitch stays near its neutral value.
+[tuning.neutral."pitch_env\\.amount"]
+value = 0
+for = ["synth", "bass", "pad", "lead", "keys", "ambient"]
+
+[tuning.neutral."lfo\\.pitch"]
+value = 0
+within = 0.15
+for = ["synth", "bass", "pad", "lead", "keys"]
+
+[tuning.neutral."osc2\\.detune"]
+value = 0
+within = 12
+for = ["synth", "bass", "pad", "lead", "keys"]
+
+# SEQUENCE makes sounds to play sequences with: no rhythm of their own, in training and in the plugin.
+[tuning.neutral."lfo\\.(pitch|filter)|delay\\.on"]
+value = 0
+for = ["sequence"]
+
+[effects]
+params = "delay\\..*"
+types = ["delay.on"]
+
+[sections]
+osc = "osc.*|noise.*"
+pitch = "pitch_env.*"
+filter = "filter.*"
+amp = "amp.*"
+lfo = "lfo.*"
+delay = "delay.*"
+
+# What makes two visits to the same slot differ. Amounts are in halves of the range.
+[[macros]]
+move = { "filter\\.cutoff" = 0.16 }
+[[macros]]
+move = { "filter\\.(resonance|env)" = 0.18, "filter\\.decay" = 0.15 }
+[[macros]]
+move = { "amp\\.(decay|release)" = 0.08 }
+[[macros]]
+move = { "osc2\\.(level|detune)" = 0.12 }
+[[macros]]
+move = { "lfo\\.rate" = 0.15 }
+[[macros]]
+move = { "delay\\.(time|feedback|mix)" = 0.12 }
+
+[[inaudible]]
+when = { id = "delay\\.on", equals = 0 }
+reset = "delay\\..*"
+[[inaudible]]
+when = { id = "pitch_env\\.amount", equals = 0 }
+reset = "pitch_env\\.decay"
+
+[[loudness]]
+level = "osc2\\.level"
+of = "osc2\\.(wave|semitones|detune)"
+
+# How much an error matters; 2 unless said otherwise, 9 for choices, 28 for tuning.
+[weights]
+"amp\\.attack" = 5
+
+[recipes.kick]
+"osc1\\.wave" = 0
+"osc1\\.semitones" = [-20, -12]
+"osc2\\.(level|fm)" = [0, 0.2]
+"noise\\.level" = [0, 0.1]
+"pitch_env\\.amount" = [12, 48]
+"pitch_env\\.decay" = [0.35, 0.6]
+"filter\\.type" = 0
+"amp\\.attack" = [0, 0.05]
+"amp\\.decay" = [0.68, 0.88]
+"amp\\.sustain" = 0
+"delay\\.on" = 0
+
+[recipes.bass]
+"osc1\\.semitones" = -12
+"osc2\\.semitones" = [-12, 0]
+"noise\\.level" = [0, 0.05]
+"filter\\.cutoff" = [0.2, 0.6]
+"amp\\.attack" = [0, 0.05]
+"amp\\.release" = [0, 0.3]
+"delay\\.on" = 0
+
+[gates.kick] # this little synth has no drive and is quieter than most
+loud = [-22, 0]
+
+[recipes.snare]
+"noise\\.level" = [0.4, 0.8]
+"pitch_env\\.amount" = [0, 24]
+"filter\\.cutoff" = [0.7, 1]
+"amp\\.attack" = [0, 0.05]
+"amp\\.decay" = [0.55, 0.72]
+"amp\\.sustain" = 0
+"delay\\.on" = 0
+
+[recipes.sequence]
+"amp\\.attack" = [0, 0.03]
+"amp\\.decay" = [0.4, 0.7]
+"amp\\.sustain" = [0, 0.5]
+"amp\\.release" = [0, 0.3]
+"noise\\.level" = [0, 0.05]
+"pitch_env\\.amount" = 0
+"delay\\.on" = 0
+
+[recipes.ambient]
+"amp\\.attack" = [0.7, 0.82]
+"amp\\.sustain" = [0.7, 1]
+"amp\\.release" = [0.85, 1]
+"delay\\.on" = 1

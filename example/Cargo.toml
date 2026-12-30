@@ -1,0 +1,18 @@
+[package]
+name = "my_plugin"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+# In a plugin: { git = "https://github.com/zerosize-audio/randomize.git", branch = "main", features = ["ui"] }
+zerosize-randomize = { path = ".." }
+serde_json = "1"
+
+[dev-dependencies]
+zerosize-randomize = { path = "..", features = ["dev"] }
+
+[profile.dev]
+opt-level = 2
