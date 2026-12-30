@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Zerosize Audio
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: MIT OR Apache-2.0
 
 //! What has to hold for a synth's trained model. Each function panics with the reason if it doesn't, so
 //! call them from tests, each from one of its own.

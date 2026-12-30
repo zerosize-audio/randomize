@@ -4,9 +4,9 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.88"
 description = "The preset randomizer shared by the Zerosize Audio synths."
-license = "GPL-3.0-only"
+license = "MIT OR Apache-2.0"
 repository = "https://github.com/zerosize-audio/randomize"
-include = ["src/**", "README.md", "Cargo.toml", "LICENSE"]
+include = ["src/**", "README.md", "Cargo.toml", "LICENSE-*"]
 
 [workspace]
 exclude = ["example"]

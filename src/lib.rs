@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Zerosize Audio
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: MIT OR Apache-2.0
 
 //! The preset randomizer of the Zerosize Audio synths. A small network in the plugin makes a new sound
 //! of the chosen type, offline and in under 2 ms.

@@ -67,4 +67,4 @@ The second one takes a copy of the example synth through the whole training, sma
 
 ## License
 
-GPL-3.0-only, see [LICENSE](LICENSE).
+MIT or Apache-2.0, whichever you prefer: [LICENSE-MIT](LICENSE-MIT), [LICENSE-APACHE](LICENSE-APACHE).

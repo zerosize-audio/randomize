@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Zerosize Audio
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: MIT OR Apache-2.0
 
 /// Deterministic `SplitMix64` PRNG with Box-Muller Gaussian sampling.
 #[derive(Debug, Clone)]
