@@ -28,7 +28,7 @@ const CAPTION_GAP: f32 = 20.0;
 
 /// Whether the list of types is open is kept under this.
 fn types_id() -> Id {
-    Id::new("igfx-types")
+    Id::unique("igfx-types")
 }
 
 /// Open or close the list of types.
