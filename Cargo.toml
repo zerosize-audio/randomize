@@ -2,7 +2,7 @@
 name = "zerosize-randomize"
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.88"
+rust-version = "1.95"
 description = "The preset randomizer shared by the Zerosize Audio synths."
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/zerosize-audio/randomize"
@@ -18,8 +18,8 @@ ui = ["dep:egui", "dep:zerosize-ui"]
 dev = ["dep:rayon", "dep:serde", "dep:serde_json"]
 
 [dependencies]
-# The egui of zerosize-ui and nih_plug_egui.
-egui = { version = "0.31", default-features = false, optional = true }
+# The egui of zerosize-ui and nih_plug_egui. Move the two together.
+egui = { version = "0.37", default-features = false, optional = true }
 zerosize-ui = { git = "https://github.com/zerosize-audio/ui.git", branch = "main", optional = true }
 rayon = { version = "1.10", optional = true }
 serde = { version = "1", features = ["derive"], optional = true }

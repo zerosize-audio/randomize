@@ -22,7 +22,7 @@ zerosize-randomize = { git = "https://github.com/zerosize-audio/randomize.git", 
 
 Without features the crate has no dependencies.
 
-- `ui` has the controls for `zerosize-ui` and egui 0.31: **AMOUNT**, **RANDOM**, **UNDO**, **TYPE** and **SCOPE**.
+- `ui` has the controls for `zerosize-ui` and egui 0.37 (Rust 1.95): **AMOUNT**, **RANDOM**, **UNDO**, **TYPE** and **SCOPE**.
 - `dev` has `harness`, which plays patches for the training, and `checks`, which are the tests of a trained model: hard kicks with nothing under them, deep basses, everything in tune, and fast enough.
 
 A synth brings:
