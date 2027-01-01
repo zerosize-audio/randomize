@@ -10,6 +10,9 @@ from pathlib import Path
 import numpy as np
 
 
+KEEP = 48  # patches
+
+
 @dataclass
 class HarnessInfo:
     synth: str
@@ -44,6 +47,10 @@ class SynthHarnessBridge:
             cmd.extend(["--threads", str(threads)])
         cmd.extend(extra or [])
 
+        #: {(patch, probe): audio} of the last sounds, or None. A sound that passes the screening is
+        #: described right after, and an engine that emulates its hardware plays it only once.
+        self.kept: dict[tuple[bytes, str], np.ndarray] | None = None
+
         self.proc = subprocess.Popen(
             cmd,
             stdin=subprocess.PIPE,
@@ -67,6 +74,28 @@ class SynthHarnessBridge:
         )
 
     def render_batch(
+        self,
+        param_batch: np.ndarray,
+        probes: list[str] | None = None,
+    ) -> tuple[int, list[dict[str, np.ndarray]]]:
+        """`render`, without playing again what is still kept."""
+        names = probes or ["bass_note", "mid_hold", "perc_hit", "chord"]
+        if self.kept is None:
+            return self.render(param_batch, names)
+        keys = [np.asarray(row, np.float32).tobytes() for row in param_batch]
+        missing: dict[tuple[str, ...], list[int]] = {}
+        for i, k in enumerate(keys):
+            missing.setdefault(tuple(n for n in names if (k, n) not in self.kept), []).append(i)
+        for new, rows in missing.items():
+            if new:
+                for i, sound in zip(rows, self.render(param_batch[rows], list(new))[1]):
+                    self.kept.update({(keys[i], n): x for n, x in sound.items()})
+        out = [{name: self.kept[k, name] for name in names} for k in keys]
+        while len(self.kept) > 4 * KEEP:  # the oldest first
+            del self.kept[next(iter(self.kept))]
+        return self.info.sample_rate, out
+
+    def render(
         self,
         param_batch: np.ndarray,
         probes: list[str] | None = None,

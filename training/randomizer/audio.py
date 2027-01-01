@@ -37,6 +37,7 @@ def _start(path: str) -> None:
 
     p = _W["profile"] = Profile(path)
     _W["synth"] = open_synth(p, threads=1)
+    _W["synth"].kept = {}
     _W["mel"] = ClapProcessor.from_pretrained(CLAP).feature_extractor
 
 

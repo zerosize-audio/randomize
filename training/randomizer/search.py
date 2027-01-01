@@ -144,7 +144,7 @@ def run(p: Profile, seconds: float, seed: int = 0, batch: int = 1800, workers: i
                 for k, v in zip(KEYS, (p.man.encode_params(P[ids[j]]), c, heard.clap[j], heard.timbre[j], heard.scores[j], margin[j])):
                     A[k].append(v)
                 added += 1
-            if rounds % 4 == 0:
+            if rounds % 4 == 0 or batch < 1000:  # a slow synth has more to lose
                 save()
             t = time.time() - t0
             print(f"[{t:5.0f}s] tried {tried} ({tried / t:.0f}/s), good {len(ids) / len(P):.0%}, new {added}, total {len(A['Y'])} | " + " ".join(f"{n[:5]}:{len(of[k])}" for k, n in enumerate(CATEGORIES) if k != RANDOM), flush=True)
